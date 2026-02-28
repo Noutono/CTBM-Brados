@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Flashcards CTBM</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin-top: 60px;
+}
+button {
+    padding: 10px 20px;
+    font-size: 16px;
+    margin-top: 20px;
+    cursor: pointer;
+}
+#resposta {
+    display: none;
+    margin-top: 20px;
+    white-space: pre-line;
+}
+</style>
+</head>
+<body>
+
+<h2>Pergunta</h2>
+<p id="pergunta" style="font-size:20px;"></p>
+
+<button onclick="mostrarResposta()">Mostrar Resposta</button>
+
+<div id="resposta">
+    <h2>Resposta</h2>
+    <p id="textoResposta"></p>
+    <button onclick="novaPergunta()">Nova Pergunta</button>
+</div>
+
+<script>
+const perguntas = [
+"E a primeira?",
+"E agora é nossa vez",
+"E o segundo diz o quê?",
+"E o terceiro pelotão? (1º)",
+"E o CT?",
+"E o primeiro diz o quê?",
+"CT-BM",
+"E o terceiro pelotão? (2º)"
+];
+
+const respostas = [
+`Tem fibra, tem garra, tem muita energia
+É a poderosa, a primeira companhia
+C-T-B-M Brigada Brasil`,
+
+`De mostrar com emoção
+O que pensa o aluno do primeiro pelotão
+Nossa luta é diária, braço firme e pé no chão
+Invadimos a alvorada com energia e vibração`,
+
+`No frio, na chuva, ou em qualquer lugar
+Guerreiros do segundo não se cansam de berrar
+Somos CTBM nosso lema é devoção
+Estamos sempre prontos pra cumprir qualquer missão
+C-T-B-M Brasil`,
+
+`É firme, é forte, tem determinação
+Da primeira companhia é mente e coração
+Alunos combatentes, nosso lema é lutar`,
+
+`CTBM, Colégio Tiradentes com garra e tradição
+Formando cidadãos, buscamos o saber
+Na luta, na luta, na luta pra vencer
+Buscamos ideal, ideal para viver
+Avante, avante, segunda companhia`,
+
+`Na vida lutamos, lutamos pra vencer
+O colégio nos motiva, nos ensina a viver
+Com orgulho e coragem
+Tiradentes nos cativa`,
+
+`Tu és o nosso orgulho, também nossa vitória
+Unidas seguiremos construindo a sua história
+Se dez vidas eu tivesse, dez vidas eu daria
+Para honrar-te com coragem, garra e ousadia`,
+
+`Lidera, impera, impõem o seu valor
+Na segunda companhia nós marchamos com louvor
+Aqui tem disciplina, hierarquia e energia
+Nós somos as melhores da segunda companhia`
+];
+
+let indiceAtual;
+
+function novaPergunta() {
+    indiceAtual = Math.floor(Math.random() * perguntas.length);
+    document.getElementById("pergunta").innerText = perguntas[indiceAtual];
+    document.getElementById("textoResposta").innerText = respostas[indiceAtual];
+    document.getElementById("resposta").style.display = "none";
+}
+
+function mostrarResposta() {
+    document.getElementById("resposta").style.display = "block";
+}
+
+novaPergunta();
+</script>
+
+</body>
+</html>
